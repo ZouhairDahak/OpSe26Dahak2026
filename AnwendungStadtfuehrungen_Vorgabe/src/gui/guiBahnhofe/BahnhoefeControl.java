@@ -1,16 +1,22 @@
-package gui;
+package gui.guiBahnhofe;
 import java.io.IOException;
 
 import business.BahnhoefeModel;
 import business.Bahnhof;
 import javafx.stage.Stage;
-public class BahnhoefeControl {
+import observer.Observer;
+public class BahnhoefeControl implements Observer{
 	private BahnhoefeView view;
 	private BahnhoefeModel model;
 	
 	public BahnhoefeControl(Stage stage) {
-		model = new BahnhoefeModel();
+		model = BahnhoefeModel.getInstance();
 		view = new BahnhoefeView(stage, this);
+		model.addObserver(this);
+	}
+	@Override
+	public void update() {
+		zeigeBahnhoefeAn();
 	}
 	
 	public void nehmeBahnhofAuf(){
@@ -22,7 +28,6 @@ public class BahnhoefeControl {
     		String Zugarten = view.getZugarten();
     		Bahnhof bahnhof = new Bahnhof( name,  ort, AnzahlGleise, LetzteRenovierung, Zugarten.split(";"));
     		model.setBanhof(bahnhof);
-    		view.zeigeInformationsfensterAn("Der Bahnhof wurde aufgenommen!");;
        	}
        	catch(Exception exc){
        		view.zeigeFehlermeldungsfensterAn(exc.getMessage());

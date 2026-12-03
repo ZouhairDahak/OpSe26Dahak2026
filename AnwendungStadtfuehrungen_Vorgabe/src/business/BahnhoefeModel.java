@@ -7,8 +7,35 @@ import fileCreatorsDahak.CsvCreator;
 import fileCreatorsDahak.ReaderProductDahak;
 import fileCreatorsDahak.ReaderCreatorDahak;
 import fileCreatorsDahak.TxtCreator;
+import java.util.*;
+import observer.Observable;
+import observer.Observer;
 
-public class BahnhoefeModel {
+public class BahnhoefeModel implements Observable{
+	private static final BahnhoefeModel INSTANCE = new BahnhoefeModel();
+	private BahnhoefeModel() {
+		
+	}
+	public static BahnhoefeModel getInstance() {
+		return INSTANCE;
+	}
+	private final List<Observer> observers = new ArrayList<>();
+	@Override
+	public void addObserver(Observer observer) {
+		if(!observers.contains(observer)) {
+			observers.add(observer);
+		}
+	}
+	@Override
+	public void removeObserver(Observer observer) {
+		observers.remove(observer);
+	}
+	@Override
+	public void notifyObservers() {
+		for(Observer observer:observers) {
+			observer.update();
+		}
+	}
 	private Bahnhof banhof;
 
 	public Bahnhof getBanhof() {
@@ -17,6 +44,7 @@ public class BahnhoefeModel {
 
 	public void setBanhof(Bahnhof banhof) {
 		this.banhof = banhof;
+		notifyObservers();
 	}
 	public void schreibeBahnhoefeInCsvDatei() throws IOException{
 			BufferedWriter aus = new BufferedWriter(new FileWriter("BahnhoefeAusgabe.csv", true));
