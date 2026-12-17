@@ -14,6 +14,9 @@ public class Bahnhof {
       	this.ort = ort;
        	this.anzahlGleise = anzahlGleise;
        	this.letzteRenovierung = letzteRenovierung;
+       	if(zugarten==null) {
+       		throw new IllegalArgumentException("Zugarten dürfen nicht null sein.");
+       	}
        	this.zugarten = zugarten;
     }
 

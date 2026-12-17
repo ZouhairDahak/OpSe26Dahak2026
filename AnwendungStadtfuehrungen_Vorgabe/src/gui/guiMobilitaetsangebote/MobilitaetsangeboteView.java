@@ -9,6 +9,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ownUtil.*;
+import business.Bahnhof;
 
 public class MobilitaetsangeboteView {
 	
@@ -70,17 +71,28 @@ private BahnhoefeModel bahnhoefeModel;
    	    });
     }
    
-    public void zeigeBahnhoefeAn(){
-    		if(bahnhoefeModel.getBanhof() != null){
-    			txtAnzeigeBahnhoefe.setText(
-    				bahnhoefeModel.getBanhof()
- 				.gibBahnhofZurueck(' '));
-    		}
-    		else{
-    			zeigeInformationsfensterAn(
- 				"Bisher wurde kein Bahnhof aufgenommen!");
-    		}
-    }	
+//    public void zeigeBahnhoefeAn(){
+//    		if(bahnhoefeModel.getBanhof() != null){
+//    			txtAnzeigeBahnhoefe.setText(
+//    				bahnhoefeModel.getBanhof()
+// 				.gibBahnhofZurueck(' '));
+//    		}
+//    		else{
+//    			zeigeInformationsfensterAn(
+// 				"Bisher wurde kein Bahnhof aufgenommen!");
+//    		}
+//    }	
+   public void zeigeBahnhoefeAn(){
+		if(bahnhoefeModel.getBanhoefe().isEmpty()){
+			zeigeInformationsfensterAn("Bisher wurde kein Bahnhof aufgenommen!");
+			return;
+		}
+		StringBuilder text = new StringBuilder();
+		for(Bahnhof bahnhof: bahnhoefeModel.getBanhoefe()) {
+			text.append(bahnhof.gibBahnhofZurueck(' '));
+		}
+		txtAnzeigeBahnhoefe.setText(text.toString());
+}
    
     private void zeigeInformationsfensterAn(String meldung){
     	  	new MeldungsfensterAnzeiger(AlertType.INFORMATION,

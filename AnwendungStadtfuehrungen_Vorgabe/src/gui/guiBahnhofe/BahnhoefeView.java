@@ -150,12 +150,7 @@ public class BahnhoefeView {
 		     	control.leseAusDatei("txt");
 		    }
     	});
-	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				control.schreibeInDatei("csv");
-			}	
-	    });
+	    mnItmCsvExport.setOnAction(e->control.schreibeInDatei("csv"));
     }
     
 //    private void nehmeBahnhofAuf(){

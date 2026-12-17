@@ -27,21 +27,23 @@ public class BahnhoefeControl implements Observer{
     		int LetzteRenovierung = 	Integer.parseInt(view.getLetzteRenovierung());
     		String Zugarten = view.getZugarten();
     		Bahnhof bahnhof = new Bahnhof( name,  ort, AnzahlGleise, LetzteRenovierung, Zugarten.split(";"));
-    		model.setBanhof(bahnhof);
+    		model.addBanhof(bahnhof);
        	}
        	catch(Exception exc){
        		view.zeigeFehlermeldungsfensterAn(exc.getMessage());
      	}
     }
-    public void zeigeBahnhoefeAn(){
-    	Bahnhof bahnhof = model.getBanhof();
-    	if(bahnhof != null){
-    		view.zeigeText(bahnhof.gibBahnhofZurueck(' '));
-    	}
-    	else{
-    		view.zeigeInformationsfensterAn("Bisher wurde keine Bahnhof aufgenommen!");
-    	}
-    }
+	   public void zeigeBahnhoefeAn(){
+	    	if(model.getBanhoefe().isEmpty()){
+	    		view.zeigeInformationsfensterAn("Bisher wurde keine Bahnhof aufgenommen!");
+	    		return;
+	    	}
+	    	StringBuilder text = new StringBuilder();
+	    	for(Bahnhof bahnhof:model.getBanhoefe()) {
+	    		text.append(bahnhof.gibBahnhofZurueck(' '));
+	    	}
+	    	view.zeigeText(text.toString());
+	    }
     
     
     public void leseAusDatei(String typ){

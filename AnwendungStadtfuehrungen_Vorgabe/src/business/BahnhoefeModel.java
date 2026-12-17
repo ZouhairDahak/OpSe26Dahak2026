@@ -36,27 +36,36 @@ public class BahnhoefeModel implements Observable{
 			observer.update();
 		}
 	}
-	private Bahnhof banhof;
-
-	public Bahnhof getBanhof() {
-		return banhof;
+	//private Bahnhof banhof;
+	private ArrayList<Bahnhof> bahnhoefe = new ArrayList<>();
+	public List<Bahnhof> getBanhoefe() {
+		return Collections.unmodifiableList(bahnhoefe);
 	}
 
-	public void setBanhof(Bahnhof banhof) {
-		this.banhof = banhof;
+	public void addBanhof(Bahnhof banhof) {
+		bahnhoefe.add(banhof);
 		notifyObservers();
 	}
 	public void schreibeBahnhoefeInCsvDatei() throws IOException{
-			BufferedWriter aus = new BufferedWriter(new FileWriter("BahnhoefeAusgabe.csv", true));
-			aus.write(this.getBanhof().gibBahnhofZurueck(';'));
-			aus.close();
+		try(BufferedWriter aus = new BufferedWriter(new FileWriter("BahnhoefeAusgabe.csv", true))){
+			for(Bahnhof bahnhof:bahnhoefe) {
+				aus.write(bahnhof.getName()+ ";"
+						+bahnhof.getOrt()+";"
+						+bahnhof.getAnzahlGleise()+";"
+						+bahnhof.getLetzteRenovierung()+";"
+						+bahnhof.getZugartenAlsString('_'));
+				aus.newLine();
 			}
-	public void schreibeBahnhoefeInTxtDatei() throws IOException{
-		BufferedWriter aus = new BufferedWriter(new FileWriter("BahnhoefeAusgabe.txt", true));
-		aus.write(this.getBanhof().gibBahnhofZurueck(';'));
-		aus.close();
-		
 		}
+	}
+	public void schreibeBahnhoefeInTxtDatei() throws IOException{
+		try(BufferedWriter aus = new BufferedWriter(new FileWriter("BahnhoefeAusgabe.txt", true))){
+			for(Bahnhof bahnhof: bahnhoefe) {
+				aus.write(bahnhof.gibBahnhofZurueck(';'));
+			}
+		}
+		
+	}
 	public void leseBahnhoefeAusDatei(String typ) throws IOException{
 		ReaderCreatorDahak creator;
 		if("csv".equals(typ)) {
@@ -72,7 +81,7 @@ public class BahnhoefeModel implements Observable{
 					Integer.parseInt(daten[2]), 
 					Integer.parseInt(daten[3]), 
 					daten[4].split("_"));
-			this.setBanhof(bahnhof);
+			this.addBanhof(bahnhof);
 			
 		}finally {
 			reader.schliesseDatei();
@@ -93,7 +102,7 @@ public class BahnhoefeModel implements Observable{
 					Integer.parseInt(daten[2]), 
 					Integer.parseInt(daten[3]), 
 					daten[4].split("_"));
-			this.setBanhof(bahnhof);
+			this.addBanhof(bahnhof);
 			
 		}finally {
 			reader.schliesseDatei();
